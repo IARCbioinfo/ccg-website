@@ -1,0 +1,93 @@
+---
+import '../styles.css';
+import rubik from '../assets/fonts/rubik-latin.woff2?url';
+import favicon from '../assets/media/2019-08-favicon-1.png';
+import Logo from '../components/Logo.astro';
+import social from '../assets/art/social.png';
+
+interface Props { title?: string; description?: string }
+const { title, description = 'Multidisciplinary and multi-omics molecular characterisation of aggressive cancers' } = Astro.props;
+const site = 'Computational Cancer Genomics | Rare Cancers Genomics';
+const nav = [['Projects', '/projects/'], ['Publications', '/publications/'], ['Team', '/team-collaborators/'], ['Join us', '/vacancies/'], ['Tools', '/tools/'], ['Datasets', '/datasets/'], ['News', '/news/']];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title ? `${title} | Computational Cancer Genomics` : site}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? site} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(social.src, Astro.site)} />
+    <link rel="preload" href={rubik} as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href={favicon.src} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a href="/" class="logos"><Logo name="rcg" width={220} alt="Rare Cancers Genomics" /><Logo name="ccg" width={220} alt="Computational Cancer Genomics" /></a>
+      <button popovertarget="nav" class="menu">Menu</button>
+      <nav id="nav" popover aria-label="Main">
+        <button popovertarget="nav" class="close">Close</button>
+        <a class="start" href="/">Home</a>
+        {nav.map(([label, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap columns">
+        <a href="/" class="mark"><Logo name="rcg" light width={300} alt="Rare Cancers Genomics" /><Logo name="ccg" light width={300} alt="Computational Cancer Genomics" /></a>
+        <p>Multidisciplinary and multi-omics molecular characterisation of aggressive cancers</p>
+        <nav aria-label="Footer">{nav.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+        <div class="follow">
+          <h2>Follow Us</h2>
+          <a href="https://github.com/IARCbioinfo">GitHub</a>
+          <a href="https://scholar.google.com/citations?hl=fr&user=q0t3izgAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding-block: 1.25rem; }
+  .logos, .mark { display: flex; align-items: center; }
+  .logos :global(.rcg) { width: 13rem; }
+  .logos :global(.ccg) { width: 12.5rem; }
+  .logos :global(.ccg), .mark :global(.ccg) { border-left: 1px solid; box-sizing: content-box; padding-left: 1.5rem; margin-left: 1.5rem; }
+  header nav { display: flex; gap: clamp(1rem, 1.7vw, 1.75rem); position: static; background: none; border: 0; padding: 0; margin: 0; width: auto; height: auto; overflow: visible; color: inherit; font: 500 1rem/1.2 var(--sans); }
+  header nav a { text-decoration: none; padding-block: 0.5rem; white-space: nowrap; }
+  header nav a:hover, header nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: currentColor; text-underline-offset: 0.4em; }
+  .menu, .close, .start { display: none; }
+  footer { background: var(--ink); color: #fff; font: 400 1rem/1.5 var(--sans); }
+  footer .columns { padding-block: clamp(3rem, 5vw, 5rem); row-gap: 2.5rem; }
+  .mark { grid-column: 1 / -1; padding-bottom: 1rem; }
+  .mark :global(.logo) { width: min(38vw, 18rem); }
+  footer p { grid-column: 1 / span 5; }
+  footer nav { grid-column: 7 / span 3; }
+  .follow { grid-column: 10 / span 3; }
+  footer nav, .follow { display: grid; gap: 0.35rem; align-content: start; justify-items: start; }
+  .follow h2 { font-size: inherit; line-height: inherit; letter-spacing: 0; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 74rem) {
+    .menu, .close { display: block; font: 500 1rem/1 var(--sans); color: #fff; background: var(--ink); border: 0; padding: 0.85rem 1.1rem; cursor: pointer; }
+    .menu { margin-left: auto; }
+    .start { display: block; }
+    header nav { display: none; }
+    header nav:popover-open { display: grid; align-content: start; justify-content: stretch; gap: 0; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; overflow: auto; background: var(--lilac); padding: 1.25rem var(--gutter) 2rem; }
+    header nav a { font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1.15; letter-spacing: -0.015em; padding-block: 0.45rem; }
+    .close { justify-self: end; }
+  }
+  @media (max-width: 46rem) {
+    header { padding-block: 0.75rem; }
+    .logos { display: grid; gap: 0.375rem; }
+    .logos :global(.rcg) { width: 10rem; }
+    .logos :global(.ccg) { width: 9.6rem; border: 0; padding: 0; margin: 0; }
+    footer p, footer nav { grid-column: 1 / -1; }
+    footer nav { grid-column: 1 / span 6; }
+    .follow { grid-column: 7 / span 6; }
+  }
+</style>

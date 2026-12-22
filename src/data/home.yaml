@@ -1,0 +1,59 @@
+- id: home
+  aim: Leveraging state-of-the-art technologies and innovative statistical and computational methods, previously applied to rare cancers, the Computational Cancer Genomics Team (CCG) aims to understand the rapid progression of common cancers with very poor survival, including lung and pancreas, as well as cancers identified as being of interest by the G7 Cancer International Partnership, such as oesophageal cancer. By addressing critical questions related to cancer initiation and progression, the team strives to advance our understanding of these lethal diseases and provide insights for prevention and early detection.
+  approachIntro: 'To shed light on the molecular characteristics of cancers, understand their etiology and carcinogenesis processes, and to ultimately improve their clinical management and consequently, patient’s prognosis, we follow different approaches:'
+  approaches:
+  - text: Perform integrative multi-omics multi-region bulk and single-cell sequencing analyses as well as spatial profiling of large bio-repositories with good quality of samples and detailed pathological, clinical and epidemiological annotations.
+    lead: (led by Drs Lynnette Fernandez-Cuesta and Matthieu Foll)
+  - text: Review and identify new morphological characteristics using image-based AI and integrate them with the molecular data.
+    lead: (led by Drs Matthieu Foll and Lynnette Fernandez-Cuesta)
+  - text: Study cancer ecology and evolution to identify and understand carcinogenic processes.
+    lead: (led by Dr Nicolas Alcala)
+  - text: Use state-of-the-art in vitro organoid models to study the cancer initiation and progression.
+    lead: (led by Dr Talya Dayton at EMBL Barcelona – <a href="https://www.embl.org/groups/dayton/">read more</a>)
+  - text: Translate molecular findings into <strong>clinical practice</strong>.
+    lead: (led by Dr Jules Derk at the Erasmus Medical Center- <a href="https://www.erasmusmc.nl/en/">read more</a>)
+  openScience: 'The team works with a strong commitment to open science, reproducibility, and capacity building: best-practices pipelines have been set-up to analyze WGS, RNAseq, and methylation data, as well as supervised and unsupervised methods to perform multi-omic data integration. All the necessary resources to reproduce the initiative’s analyses are available, and the bioinformatics pipelines are continuously updated and improved, with detailed documentation to ensure that they are reproducible and effectively reusable by others. Similar single-cell RNA- seq, ATAC-seq, and spatial RNA-seq data processing workflows following best practices (Andrews, 2021) are currently being developed.'
+  techniques:
+  - Whole-genome sequencing
+  - RNA-seq
+  - Single-cell sequencing
+  - ATAC-sequencing
+  - Spatial transcriptomics
+  - Spatial proteomics
+  - Digital pathology
+  - Artificial Intelligence
+  - Dimension reduction
+  - Integrative analyses
+  - Multi-region sequencing
+  - Organoid models
+  videos:
+  - title: VJ Oncology 2025 – AI-based predictive models
+    image: ../assets/media/youtube-qLu6Ii3ywBA.jpg
+    url: https://www.youtube.com/watch?v=qLu6Ii3ywBA
+  - title: VJ Oncology 2025 – AI & deep learning
+    image: ../assets/media/youtube-yzcyx5tsuGI.jpg
+    url: https://www.youtube.com/watch?v=yzcyx5tsuGI
+  - title: VJ Oncology 2025 – AI-driven transcriptomic profiling
+    image: ../assets/media/youtube-sWDfp8P9kWc.jpg
+    url: https://www.youtube.com/watch?v=sWDfp8P9kWc
+  - title: IARC's Rare Cancers Genomics Team
+    image: ../assets/media/youtube-B43zEdjLaC4.jpg
+    url: https://www.youtube.com/watch?v=B43zEdjLaC4
+  - title: iMig 2023
+    image: ../assets/media/2023-06-video-matthieu.jpg
+    url: https://www.mediscoop.net/cancerologie/imig2023/index.php?pageID=sommaire_accueil_new&id_video=5020a99dc9b25ada82ee0697f970a6ef&midn=18491&nuid=c9ed85fb93238de8b152038f56009bb6
+  - title: ASCO 2023 – lungNENomics – part 1
+    image: ../assets/media/youtube-ZOhLvIbGUf0.jpg
+    url: https://www.youtube.com/watch?v=ZOhLvIbGUf0
+  - title: ASCO 2023 – lungNENomics – part 2
+    image: ../assets/media/youtube--HYbrmLHcoM.jpg
+    url: https://www.youtube.com/watch?v=-HYbrmLHcoM
+  - title: ASCO 2023 – MESOMICS – part 1
+    image: ../assets/media/youtube-dXerPwwHuko.jpg
+    url: https://www.youtube.com/watch?v=dXerPwwHuko
+  - title: ASCO 2023 – MESOMICS – part 2
+    image: ../assets/media/youtube-1buTwSUDJGs.jpg
+    url: https://www.youtube.com/watch?v=1buTwSUDJGs
+  - title: RCG Initiative 2020
+    image: ../assets/media/youtube-hhqjlBWlHW0.jpg
+    url: https://www.youtube.com/watch?v=hhqjlBWlHW0

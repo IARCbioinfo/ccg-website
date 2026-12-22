@@ -1,0 +1,21 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import People from '../components/People.astro';
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const { Content: Intro } = await render((await getEntry('pages', 'team'))!);
+const { Content: Networks } = await render((await getEntry('pages', 'networks'))!);
+---
+<Base title="Team and Collaborators">
+  <h1 class="wrap page">Team and Collaborators</h1>
+  <section class="wrap"><h2>The Computational Cancer Genomics Team (IARC-WHO)</h2><People people={people.filter((p) => p.data.group === 'team')} /></section>
+  <section class="wrap space"><div class="prose intro"><Intro /></div></section>
+  <section class="wrap"><h2>Collaborators</h2><People small people={people.filter((p) => p.data.group === 'collaborator')} /></section>
+  <section class="networks"><div class="wrap space prose"><Networks /></div></section>
+</Base>
+<style>
+  section > h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); margin-bottom: 2rem; }
+  .intro { columns: 2 22rem; column-gap: var(--gap); }
+  .intro > :global(p:first-child) { font-size: 1.25rem; column-span: none; }
+  .networks { background: var(--mist); margin-top: var(--space); }
+</style>

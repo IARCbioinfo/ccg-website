@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsGrid from '../../components/NewsGrid.astro';
+import { allNews } from '../../news';
+const posts = await allNews();
+const years = [...new Set(posts.map((p) => p.id.slice(0, 4)))];
+---
+<Base title="News">
+  <div class="wrap page top"><h1>News</h1><nav aria-label="Years" class="ui">{years.map((y) => <a href={`#y${y}`}>{y}</a>)}</nav></div>
+  {years.map((y) => <section id={`y${y}`} class="wrap"><h2>{y}</h2><NewsGrid posts={posts.filter((p) => p.id.startsWith(y))} /></section>)}
+</Base>
+<style>
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-weight: 550; }
+  section { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: var(--gap); padding-bottom: var(--space); }
+  h2 { position: sticky; top: 1.25rem; align-self: start; }
+  @media (max-width: 56rem) { section { grid-template-columns: minmax(0, 1fr); } h2 { position: static; } }
+</style>

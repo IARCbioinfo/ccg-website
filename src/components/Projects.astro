@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectArt from './ProjectArt.astro';
+interface Props { home?: boolean }
+const { home } = Astro.props;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).filter((p) => !home || p.data.summary);
+const Heading = home ? 'h3' : 'h2';
+---
+<div class="tiles">
+  {projects.map(({ id, data, body }) => body?.trim() ? (
+    <a href={`/projects/${id}/`} data-project={id}>
+      <div><Heading>{home ? (data.homeTitle ?? data.title) : data.title}</Heading><p>{data.summary}</p></div>
+      <ProjectArt id={id} sizes="(max-width: 56rem) 38vw, 24rem" />
+    </a>
+  ) : <Heading class="wrap bare">{data.title}</Heading>)}
+</div>
+<style>
+  /* Edge to edge, but text and pictures keep to the page's 12 columns: 7 + 5, then 5 + 7. */
+  .tiles { display: grid; grid-template-columns: var(--gutter) repeat(12, minmax(0, 1fr)) var(--gutter); }
+  a { min-height: clamp(15rem, 21vw, 20rem); display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); background: var(--field); text-decoration: none; }
+  a:nth-child(4n + 1) { grid-column: 1 / span 8; }
+  a:nth-child(4n + 2) { grid-column: 9 / -1; }
+  a:nth-child(4n + 3) { grid-column: 1 / span 6; }
+  a:nth-child(4n) { grid-column: 7 / -1; }
+  a:nth-child(odd) { padding-left: var(--gutter); }
+  a:nth-child(even) { padding: 0 var(--gutter) 0 2rem; }
+  a[data-project='image-based-ai'] { color: #fff; }
+  a > div:first-child { align-self: end; padding: 1.75rem 1rem 1.75rem 0; }
+  h2, h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.12; }
+  /* The focus frame is drawn inside and on top, or the picture and the next tile hide it. */
+  a { position: relative; }
+  a:focus-visible { outline: none; }
+  a:focus-visible::after { content: ''; position: absolute; inset: 5px; border: 3px solid currentColor; }
+  a:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  p { margin-top: 0.6rem; max-width: 24rem; line-height: 1.4; text-wrap: pretty; }
+  a :global(.art) { aspect-ratio: auto; position: relative; }
+  a :global(.art img) { position: absolute; inset: 0; object-fit: contain; }
+  a[data-project='image-based-ai'] :global(.art img) { object-fit: cover; }
+  /* a project whose page has no text yet: its name only */
+  .bare { grid-column: 1 / -1; padding-block: 2rem; font-size: 1.25rem; }
+  @media (max-width: 70rem) { a { grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); } }
+  @media (max-width: 56rem) {
+    .tiles a { grid-column: 1 / -1; min-height: 11rem; padding: 0 0 0 var(--gutter); }
+    a > div:first-child { padding-block: 1.25rem; }
+  }
+</style>

@@ -1,0 +1,357 @@
+- id: '42649496'
+  order: 1
+  title: Deep molecular profiling of lung neuroendocrine tumours and supra-carcinoids.
+  url: https://pubmed.ncbi.nlm.nih.gov/42649496/
+  citation: 'Sexton-Oates A, Mathian É, Candeli N, Lim Y, Voegele C, Di Genova A, … , Dayton T, Alcala N, Foll M, Fernandez-Cuesta L. <em>Mol Cancer</em>, 2026. PMID: 42649496.'
+  year: 2026
+  groups:
+  - lungnenomics
+  highlight: true
+- id: '38878324'
+  order: 2
+  title: Assessment of the current and emerging criteria for the histopathological classification of lung neuroendocrine tumours in the lungNENomics project
+  url: https://pubmed.ncbi.nlm.nih.gov/38878324/
+  citation: 'Mathian E, Drouet Y, Sexton-Oates A, Papotti MG, Pelosi G, Vignaud J-M, … , Alcala N, Fernandez-Cuesta L, Lantuejoul S, Foll M. <em>ESMO Open</em>. 2024 PMID: 38878324'
+  year: 2024
+  groups:
+  - lungnenomics
+  - image-based-ai
+  highlight: true
+- id: '38086335'
+  order: 3
+  title: Druggable Growth Dependencies and Tumor Evolution Analysis in Patient-Derived Organoids of Neuroendocrine Neoplasms from Multiple body sites
+  url: https://www.sciencedirect.com/science/article/pii/S1535610823003987
+  citation: 'Dayton TL, Alcala N, Moonen L, den Hartigh L, Geurts V, Mangiante L, … , Speel EJ, Foll M, Fernández-Cuesta L, Clevers H. <em>Cancer Cell</em>, 2023. PMID: 38086335. Check the associated <a href="https://www.sciencedirect.com/science/article/pii/S1535610823003975">Editorial</a> and <a href="https://www.iarc.who.int/news-events/researchers-develop-mini-tumours-as-a-new-tool-to-understand-cancer-progression-and-design-clinical-interventions-for-rare-cancers/">IARC Press Release</a>.'
+  year: 2023
+  groups:
+  - lungnenomics
+  highlight: true
+- id: '36928603'
+  order: 4
+  title: Multiomic analysis of malignant pleural mesothelioma identifies molecular axes and specialized tumor profiles driving intertumor heterogeneity
+  url: https://www.nature.com/articles/s41588-023-01321-1
+  citation: 'Mangiante L, Alcala N, Sexton-Oates A, Di Genova A, Gonzalez-Perez A, Khandekar A, … , Alexandrov LB, Galateau-Salle F, Foll M, Fernandez-Cuesta L. <em>Nat Genet 2023</em> PMID: 36928603 – <a href="https://www.iarc.who.int/news-events/multi-omic-analysis-of-malignant-pleural-mesothelioma-identifies-molecular-axes-and-specialized-tumor-profiles-driving-inter-tumor-heterogeneity/">IARC Press Release</a>'
+  year: 2023
+  groups:
+  - mesomics
+  highlight: true
+- id: '42251892'
+  order: 5
+  title: IASLC Update on Classification of Pulmonary Neuroendocrine Neoplasms
+  url: https://pubmed.ncbi.nlm.nih.gov/42251892/
+  citation: 'Beasley MB, Yatabe Y, Papotti M, Cooper WA, Derks JL, Fernandez-Cuesta L, … , Rekhtman N, Roden AC, Speel EJM, Travis WD. <em>J Thorac Oncol</em>, 2026. PMID: 42251892'
+  year: 2026
+  groups:
+  - lungnenomics
+- id: '41526992'
+  order: 6
+  title: LUNG CARCINOIDS (Lung Neuroendocrine Tumors)
+  url: https://pubmed.ncbi.nlm.nih.gov/41526992/
+  citation: 'Koumarianou A, Derks J, Tsoli M, Volante M, Fernandez-Cuesta L, Prasad V, Filosso PL, Gibert B, Walter T, Durand A. <em>Endocr Rev.</em> 2026 PMID: 41526992'
+  year: 2026
+  groups:
+  - lungnenomics
+- id: '40026252'
+  order: 7
+  title: Basic science and translational implications of current knowledge on neuroendocrine tumors
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11870734/
+  citation: 'Fernandez-Cuesta L, Alcala N, Mathian E, Derks J, Thirlwell C, Dayton T, Marinoni I, Perren A, Walter T, Foll M. <em>J Clin Invest.</em> 2025. PMID: 40026252'
+  year: 2025
+  groups:
+  - lungnenomics
+- id: '39581377'
+  order: 8
+  title: Identification of Defined Molecular Subgroups on the Basis of Immunohistochemical Analyses and Potential Therapeutic Vulnerabilities of Pulmonary Carcinoids
+  url: https://pubmed.ncbi.nlm.nih.gov/39581377/
+  citation: 'D.J.G. Leunissen, L. Moonen, J.H. von der Thüsen, M. A. den Bakker, L.M. Hillen, T.J.J van Weert, … , A. Sexton-Oates, A-M.C. Dingemans, E.J.M. Speel, J.L. Derks. <em>Journal of Thoracic Oncology</em> 2024. PMID: 39581377'
+  year: 2024
+  groups:
+  - lungnenomics
+- id: '38754956'
+  order: 9
+  title: 'Clinical management of typical and atypical carcinoids/neuroendocrine tumors in ENETS centres of excellence (CoE): Survey from the ENETS lung NET task force'
+  url: https://onlinelibrary.wiley.com/doi/10.1111/jne.13412
+  citation: 'Koumarianou A, Filosso PL, Bodei L, Castano JP, Fernandez-Cuesta L, Deroose CM ,… , Singh S, Thirlwell C, Volante M, Walter T. <em>J. Neuroendocrinol</em>. 2024. PMID: 38754956'
+  year: 2024
+  groups:
+  - lungnenomics
+- id: '38451475'
+  order: 10
+  title: Multi-omic dataset of patient-derived tumor organoids of neuroendocrine neoplasms
+  url: https://pubmed.ncbi.nlm.nih.gov/38451475/
+  citation: 'Alcala N, Voegele C, Mangiante L, Sexton-Oates A, Clevers H, Fernandez-Cuesta L, Dayton TL, Foll M. <em>GigaScience,</em> Volume 13, 2024. PMID: 38451475'
+  year: 2024
+  groups:
+  - lungnenomics
+- id: '37229617'
+  order: 11
+  title: Spotlight on Small-Cell Lung Cancer and Other Lung Neuroendocrine Neoplasms
+  url: https://pubmed.ncbi.nlm.nih.gov/37229617/
+  citation: 'Fernandez-Cuesta L, Sexton-Oates A, Bayat L, Foll M, Lau SCM, Leal T. <em>ASCO Educational Book</em> 2023. PMID: 37229617'
+  year: 2023
+  groups:
+  - lungnenomics
+- id: '35076935'
+  order: 12
+  title: Differential Orthopedia Homeobox expression in pulmonary carcinoids is associated with changes in DNA methylation
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9303689/
+  citation: 'Moonen L, Mangiante L, Leunissen DJG, Lap LMV, Gabriel A, Hillen LM, … , Alcala N, Fernandez-Cuesta L, Derks JL, Speel EM. <em>Int J Cancer</em> 2022. PMID: 35076935'
+  year: 2022
+  groups:
+  - lungnenomics
+- id: '33124659'
+  order: 13
+  title: A molecular map of lung neuroendocrine neoplasms
+  url: https://pubmed.ncbi.nlm.nih.gov/33124659/
+  citation: 'Gabriel AAG, Mathian E, Mangiante L, Voegele C, Cahais V, Ghantous A, McKay JD, Alcala N, Fernandez-Cuesta L, Foll M. Gigascience 2020. PMID: 33124659.'
+  year: 2020
+  groups:
+  - lungnenomics
+- id: accessing-and-reviewing-controlled-access-data-of-rare-cance
+  order: 14
+  title: Accessing and reviewing Controlled Access Data of Rare Cancers. Q&A with Matthieu Foll
+  url: https://gigasciencejournal.com/blog/controlled-access-data/
+  citation: <em>Gigascience Blog</em> 2020.
+  year: 2020
+  groups:
+  - lungnenomics
+- id: '33209646'
+  order: 15
+  title: New molecular classification of large cell neuroendocrine carcinoma and small cell lung carcinoma with potential therapeutic impacts
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7653155/
+  citation: 'Lantuejoul S, Fernandez-Cuesta L, Damiola F, Girard N, McLeer A. Transl Lung Cancer Res. 2020. PMID: 33209646.'
+  year: 2020
+  groups:
+  - lungnenomics
+- id: impact-clinique-des-études-moléculaires-des-tumeurs-neuroend
+  order: 16
+  title: Impact clinique des études moléculaires des tumeurs neuroendocrines pulmonaires
+  url: https://www.edimark.fr/revues/correspondances-en-onco-thoracique/n-1-juin-2020/impact-clinique-des-etudes-moleculaires-des-tumeurs-neuroendocrines-pulmonaires
+  citation: Foll M, Fernandez-Cuesta L. <em>Correspondances en Onco-Thoracique.</em> 2020.
+  year: 2020
+  groups:
+  - lungnenomics
+- id: '32038931'
+  order: 17
+  title: Molecular studies of lung neuroendocrine neoplasms uncover new concepts and entities
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6987337/
+  citation: 'Fernandez-Cuesta L, Foll M. <em>Transl Lung Cancer Res.</em> 2019 PMID: 32038931'
+  year: 2019
+  groups:
+  - lungnenomics
+- id: '31431620'
+  order: 18
+  title: Integrative and comparative genomic analyses identify clinically relevant pulmonary carcinoid groups and unveil the supra-carcinoids.
+  url: https://www.ncbi.nlm.nih.gov/pubmed/31431620
+  citation: 'Alcala N, Leblay N, Gabriel AAG, Mangiante L, Hervas D, Giffon T, … , Lantuejoul S, McKay JD, Foll M, Fernandez-Cuesta L. <em>Nat Commun.</em> 2019 PMID: 31431620 – <a href="https://www.iarc.fr/news-events/new-iarc-study-provides-insights-into-the-characteristics-of-pulmonary-carcinoids-and-identifies-a-new-subtype-called-supra-carcinoids/">IARC Press Release</a>'
+  year: 2019
+  groups:
+  - lungnenomics
+- id: '30140036'
+  order: 19
+  title: 'A common classification framework for neuroendocrine neoplasms: an International Agency for Research on Cancer (IARC) and World Health Organization (WHO) expert consensus proposal.'
+  url: https://pubmed.ncbi.nlm.nih.gov/30140036/
+  citation: 'Rindi G, Klimstra DS, Abedi-Ardekani B, Asa SL, Bosman FT, Brambilla E, … , Tallini G, Trouillas J, van Krieken JH, Cree IA. <em>Mod Pathol.</em> 2018 PMID: 30140036'
+  year: 2018
+  groups:
+  - lungnenomics
+- id: '29535388'
+  order: 20
+  title: Integrative genomic profiling of large-cell neuroendocrine carcinomas reveals distinct subtypes of high-grade neuroendocrine lung tumors.
+  url: https://www.ncbi.nlm.nih.gov/pubmed/29535388
+  citation: 'George J, Walter V, Peifer M, Alexandrov LB, Seidel D, Leenders F, … , Hayes DN, Brambilla E, Fernandez-Cuesta L, Thomas RK. <em>Nat Commun.</em> 2018 PMID: 29535388'
+  year: 2018
+  groups:
+  - lungnenomics
+- id: '29454048'
+  order: 21
+  title: New insights into the molecular characteristics of pulmonary carcinoids and large cell neuroendocrine carcinomas, and the impact on their clinical management.
+  url: https://www.ncbi.nlm.nih.gov/pubmed/29454048
+  citation: 'Derks JL, Leblay N, Lantuejoul S, Dingemans AC, Speel EM, Fernandez-Cuesta L. <em>J Thorac Oncol.</em> 2018 Review. Erratum in: <a href="https://www.ncbi.nlm.nih.gov/pubmed/30049369">J Thorac Oncol. 2018 Aug;13(8):1229</a>. PMID: 29454048'
+  year: 2018
+  groups:
+  - lungnenomics
+- id: '29066508'
+  order: 22
+  title: Molecular subtypes of pulmonary large-cell neuroendocrine carcinoma predict chemotherapy treatment outcome.
+  url: https://www.ncbi.nlm.nih.gov/pubmed/29066508
+  citation: 'Derks JL, Leblay N, Thunnissen E, van Suylen RJ, den Bakker M, Groen HJM, … , Fernandez-Cuesta L, Speel EM, Dingemans AC; PALGA-Group. <em>Clin Cancer Res.</em> 2018 PMID: 29066508'
+  year: 2018
+  groups:
+  - lungnenomics
+- id: '24670920'
+  order: 23
+  title: Frequent mutations in chromatin-remodelling genes in pulmonary carcinoids.
+  url: https://www.ncbi.nlm.nih.gov/pubmed/24670920
+  citation: 'Fernandez-Cuesta L, Peifer M, Lu X, Sun R, Ozretić L, Seidal D, … , Brambilla E, Haas SA, Buettner R, Thomas RK. <em>Nat Commun.</em> 2014 PMID: 24670920'
+  year: 2014
+  groups:
+  - lungnenomics
+- id: '22941188'
+  order: 24
+  title: Integrative genome analyses identify key somatic driver mutations of small-cell lung cancer.
+  url: https://www.ncbi.nlm.nih.gov/pubmed/22941188
+  citation: 'Peifer M, Fernández-Cuesta L, Sos ML, George J, Seidel D, Kasper LH, … , Heukamp LC, Brindle PK, Haas S, Thomas RK. <em>Nat Genet.</em> 2012 PMID: 22941188'
+  year: 2012
+  groups:
+  - lungnenomics
+- id: '41718511'
+  order: 25
+  title: 'Moving Beyond Morphology: Toward a Morpho-Molecular Classification of Pleural Mesothelioma'
+  url: https://pubmed.ncbi.nlm.nih.gov/41718511/
+  citation: 'Drevet G, Kalson L, Mangé L, Galateau-Salle F, Scherpereel A, Chalabreysse L, … , Alcala A, Maury JM, Fernandez-Cuesta L, Foll M. J Thorac Oncol. 2026 PMID: 41718511'
+  year: 2026
+  groups:
+  - mesomics
+- id: '36928604'
+  order: 26
+  title: Lifting the curtain on molecular differences between malignant pleural mesotheliomas
+  url: https://www.nature.com/articles/s41588-023-01322-0
+  citation: '<em>Nat Genet.</em> 2023 PMID: 36928604 Research Briefing'
+  year: 2023
+  groups:
+  - mesomics
+- id: '36705549'
+  order: 27
+  title: A molecular phenotypic map of Malignant Pleural Mesothelioma
+  url: https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giac128/7007909
+  citation: 'Di Genova A,  Mangiante L,  Sexton-Oates A,  Voegele C,  Fernandez-Cuesta L,  Alcala N,  Foll M. <em>GigaScience 2023</em> PMID: 36705549'
+  year: 2023
+  groups:
+  - mesomics
+- id: '33411030'
+  order: 28
+  title: 'Challenges in lung and thoracic pathology: molecular advances in the classification of pleural mesotheliomas'
+  url: https://link.springer.com/article/10.1007/s00428-020-02980-9
+  citation: 'Fernandez-Cuesta L, Mangiante L, Alcala N, Foll M. <em>Virchows Arch.</em> 2021 PMID: 33411030 Review'
+  year: 2021
+  groups:
+  - mesomics
+- id: '31648983'
+  order: 29
+  title: Redefining malignant pleural mesothelioma types as a continuum uncovers immune-vascular interactions.
+  url: https://www.ebiomedicine.com/article/S2352-3964(19)30601-2/fulltext
+  citation: 'Alcala N, Mangiante L, Le-Stang N, Gustafon CE, Boyault S, Damiola F, … , McKay JD, Foll M, Galateau-Salle F, Fernandez-Cuesta L. <em>EBioMedicine</em> 2019 PMID: 31648983 – <a href="https://www.ebiomedicine.com/article/S2352-3964(19)30662-0/fulltext"><em>EBioMedicine</em> editorial</a> – <a href="https://www.iarc.fr/news-events/new-iarc-study-identifies-molecular-profiles-of-malignant-pleural-mesothelioma-with-clinical-impact/">IARC Press Release</a>'
+  year: 2019
+  groups:
+  - mesomics
+- id: '31546041'
+  order: 30
+  title: 'EURACAN/IASLC proposals for updating the histologic classification of pleural mesothelioma: towards a more multidisciplinary approach.'
+  url: https://www.ncbi.nlm.nih.gov/pubmed/31546041
+  citation: 'Nicholson AG, Sauter JL, Nowak AK, Kindler HL, Gill RR, Remy-Jardin M, … , Cree I, Rusch VW, Girard N, Galateau-Salle F. <em>J Thorac Oncol.</em> 2019 PMID: 31546041'
+  year: 2019
+  groups:
+  - mesomics
+- id: '30268487'
+  order: 31
+  title: 'Highlights of the 14th international mesothelioma interest group meeting: Pathologic separation of benign from malignant mesothelial proliferations and histologic/molecular analysis of malignant mesothelioma subtypes.'
+  url: https://www.ncbi.nlm.nih.gov/pubmed/30268487
+  citation: 'Churg A, Nabeshima K, Ali G, Bruno R, Fernandez-Cuesta L, Galateau-Salle F. <em>Lung Cancer</em> 2018 PMID: 30268487'
+  year: 2018
+  groups:
+  - mesomics
+- id: '28034829'
+  order: 32
+  title: <em>BAP1</em> Is Altered by Copy Number Loss, Mutation, and/or Loss of Protein Expression in More Than 70% of Malignant Peritoneal Mesotheliomas.
+  url: https://www.ncbi.nlm.nih.gov/pubmed/28034829
+  citation: 'Leblay N, Leprêtre F, Le Stang N, Gautier-Stein A, Villeneuve L, Isaac S, … , Gilly FN, Foll M, Fernandez-Cuesta L, Brevet M. <em>J Thorac Oncol.</em> 2017 PMID: 28034829'
+  year: 2017
+  groups:
+  - mesomics
+- id: haloae-a-local-transformer-auto-encoder-for-anomaly-detectio
+  order: 33
+  title: 'HaloAE: A Local Transformer Auto-Encoder for Anomaly Detection and Localization Based on HaloNet'
+  url: https://www.scitepress.org/PublicationsDetail.aspx?ID=7JFUhZ3jQUw=&t=1
+  citation: 'Mathian E, Liu H, Fernandez-Cuesta L, Samaras D, Foll M, Chen L. <em>Proceedings of the 18th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications (VISIGRAPP 2023) – Volume 5: VISAPP</em>; ISBN 978-989-758-634-7; ISSN 2184-4321, SciTePress, pages 325-337. DOI: 10.5220/0011865900003417'
+  year: 2023
+  groups:
+  - image-based-ai
+- id: druggable-growth-dependencies-and-tumor-evolution-analysis-i
+  order: 34
+  title: Druggable Growth Dependencies and Tumor Evolution Analysis in Patient-Derived Organoids of Neuroendocrine Neoplasms from Multiple body sites
+  url: https://www.sciencedirect.com/science/article/pii/S1535610823003987
+  citation: Dayton TL, Alcala N, Moonen L, den Hartigh L, Geurts V, Mangiante L, … , Speel EJ, Foll M, Fernández-Cuesta L, Clevers H.  <em>Cancer Cell</em>, 2023. Check the associated <a href="https://www.sciencedirect.com/science/article/pii/S1535610823003975">Editorial</a> and <a href="https://www.iarc.who.int/news-events/researchers-develop-mini-tumours-as-a-new-tool-to-understand-cancer-progression-and-design-clinical-interventions-for-rare-cancers/">IARC Press Release</a>.
+  year: 2023
+  groups:
+  - evolution-of-cancer-ecosystems
+- id: '35430885'
+  order: 35
+  title: 'Mathematical constraints on FST: multiallelic markers in arbitrarily many populations'
+  url: https://royalsocietypublishing.org/doi/full/10.1098/rstb.2020.0414
+  citation: 'Alcala N and Rosenberg NA. <em>Philosophical Transactions of the Royal Society series B</em>. 2022. PMID: 35430885'
+  year: 2022
+  groups:
+  - evolution-of-cancer-ecosystems
+- id: '35596736'
+  order: 36
+  title: 'FSTruct: An FST‐based tool for measuring ancestry variation in inference of population structure.'
+  url: https://onlinelibrary.wiley.com/doi/10.1111/1755-0998.13647
+  citation: 'Morrison ML, Alcala N, and Rosenberg NA. <em>Molecular Ecology Resources</em>. 2022. PMID: 35596736'
+  year: 2022
+  groups:
+  - evolution-of-cancer-ecosystems
+- id: '42424015'
+  order: 37
+  title: An Integrative RNA Spliceosomic Landscape of Pancreatic Neuroendocrine Tumors Identifies Clinically Relevant Molecular Subgroups
+  url: https://pubmed.ncbi.nlm.nih.gov/42424015/
+  citation: 'Blazquez-Encinas R, Garcia-Vioque V, Mafficini a, Landoni L, Ruiz-Palacios D, Gutierrez-Camacho L, … , Scarpa A, Ibañez-Costa A, Pedraza-Arevalo S, Castaño JP. <em>Endocr Pathol</em>. 2026 PMID: 42424015'
+  year: 2026
+  groups:
+  - other-publications
+- id: '40781987'
+  order: 38
+  title: 'Controversies in NEN: An ENETS position statement on the treatment of patients with Grade 3 well-differentiated neuroendocrine tumours of the gastro-enteropancreatic tract'
+  url: https://pubmed.ncbi.nlm.nih.gov/40781987/
+  citation: 'McNamara MG, Sorbye H, Begum N, Christ E, Fazio N, Fernandez-Cuesta L, … , Kasajima A, Salazar R, Speel EJM, Kjaer A. <em>J Neuroendocrinol.</em> 2025 PMID: 40781987'
+  year: 2025
+  groups:
+  - other-publications
+- id: '40661340'
+  order: 39
+  title: 'The European Prospective Investigation into Cancer and Nutrition Cohort (EPIC): a gateway to rare cancer epidemiological research'
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12257713/
+  citation: 'Fernandez-Cuesta L&#42;, Voegele C&#42;, Hemon B, Alcala K, Aune D, Caini S, … , Gunter MJ, Trama A, Alcala N, Foll M. <em>ESMO Rare Cancers</em>. 2025. PMID: 40661340'
+  year: 2025
+  groups:
+  - other-publications
+- id: '40500731'
+  order: 40
+  title: ONECUT2 reprograms neuroendocrine fate and is an actionable therapeutic target in small cell lung cancer
+  url: https://pubmed.ncbi.nlm.nih.gov/40500731/
+  citation: 'Gutiérrez M, Zamora I, Iriarte R, Pajares MJ, Yang Q, Qian C, … , You S, Freeman MR, Encío I, Rotinen M. <em>Mol Med</em>. 2025. PMID: 40500731'
+  year: 2025
+  groups:
+  - other-publications
+- id: '39348606'
+  order: 41
+  title: TERT expression defines clinical outcome in pulmonary carcinoids
+  url: https://ascopubs.org/doi/10.1200/JCO.23.02708
+  citation: 'Werr L, Bartenhagen C, Rosswog C, Cartolano M, Voegele C, Sexton-Oates A, … , Foll M, Peifer M, Thomas RK, Fischer, M. <em>JCO</em>. 2024. PMID: 39348606'
+  year: 2024
+  groups:
+  - other-publications
+- id: '38049848'
+  order: 42
+  title: Altered splicing machinery in lung carcinoids unveils NOVA1, PRPF8 and SRSF10 as novel candidates to understand tumor biology and expand biomarker discovery
+  url: https://translational-medicine.biomedcentral.com/articles/10.1186/s12967-023-04754-8
+  citation: 'Blázquez-Encinas R, García-Vioque V, Caro-Cuenca T, Moreno-Montilla MT, Mangili F, Alors-Pérez E, … , Alcala N, Pedraza-Arevalo S, Ibáñez-Costa A, Castaño JP. <em>J Transl Med. </em>2023. PMID: 38049848'
+  year: 2023
+  groups:
+  - other-publications
+- id: '35183375'
+  order: 43
+  title: Detection of acquired <em>TERT</em> amplification in addition to predisposing p53 and Rb pathways alterations in <em>EGFR</em>-mutant lung adenocarcinomas transformed into small-cell lung cancers
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0169500222000095
+  citation: 'Mc Leer A, Foll M, Brevet M, Antoine M, Novello S, Mondet J, … , Letouzé E, Lantuéjoul S, Fernandez-Cuesta L, Moro-Sibilot D. <em>Lung Cancer</em>. 2022. PMID: 35183375'
+  year: 2022
+  groups:
+  - other-publications
+- id: '32165206'
+  order: 44
+  title: 'Comprehensive molecular and pathological evaluation of transitional mesothelioma assisted by deep learning approach: a multi-institutional study of the International Mesothelioma Panel from MESOPATH Référence Center.'
+  url: https://www.sciencedirect.com/science/article/pii/S155608642030174X?via%3Dihub
+  citation: "Galateau Salle F, Le Stang N, Tirode F, Courtiol P, Nicholson AG, Tsao MS, … , Fernandez-Cuesta L, Pairon JC, Rusch V, Girard N. \L<em>J Thorac Oncol.</em> 2020. PMID: 32165206"
+  year: 2020
+  groups:
+  - other-publications

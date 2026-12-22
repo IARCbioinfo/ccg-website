@@ -1,0 +1,44 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Papers from '../components/Papers.astro';
+const papers = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const years = [...new Set(papers.map((p) => p.data.year))].sort((a, b) => b - a);
+const groups = [['highlight', 'Latest Highlights'], ['lungnenomics', 'LungNENomics'], ['mesomics', 'Mesomics'], ['image-based-ai', 'Image-based AI'], ['evolution-of-cancer-ecosystems', 'Evolution of Cancer Ecosystems'], ['other-publications', 'Other publications']];
+const inGroup = (p: (typeof papers)[number], g: string) => (g === 'highlight' ? p.data.highlight : (p.data.groups as string[]).includes(g));
+const { Content } = await render((await getEntry('pages', 'contributions'))!);
+// Filtering needs no script: each choice hides the papers of the other groups.
+const css = groups.map(([g]) => `.list:has(#g-${g}:checked) :is(section:not(:has([data-groups~="${g}"])), li:not([data-groups~="${g}"])){display:none}`).join('');
+---
+<Base title="Publications">
+  <style is:inline set:html={css} />
+  <h1 class="wrap page">Publications</h1>
+  <div class="wrap list">
+    <fieldset class="ui">
+      <legend class="sr">Show publications</legend>
+      <label><input type="radio" name="group" id="g-all" checked />All<span>{papers.length}</span></label>
+      {groups.map(([g, label]) => <label><input type="radio" name="group" id={`g-${g}`} />{label}<span>{papers.filter((p) => inGroup(p, g)).length}</span></label>)}
+    </fieldset>
+    {years.map((y) => <section><h2>{y}</h2><Papers papers={papers.filter((p) => p.data.year === y)} /></section>)}
+    <a class="more" href="https://scholar.google.com/citations?hl=fr&user=q0t3izgAAAAJ&view_op=list_works&sortby=pubdate">Check all our publications on CCG Google Scholar</a>
+  </div>
+  <div class="contributions" id="other-scientific-contributions">
+    <div class="wrap space columns"><h2>Other scientific contributions</h2><div class="prose"><Content /></div></div>
+  </div>
+</Base>
+<style>
+  .list { padding-bottom: var(--space); }
+  fieldset { border: 0; margin: 0 0 clamp(2rem, 4vw, 4rem); padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  label { padding: 0.6rem 0.95rem; background: var(--mist); font-weight: 550; cursor: pointer; }
+  label span { font-weight: 400; margin-left: 0.5em; opacity: 0.75; }
+  label:hover { background: #dddaf0; }
+  label:has(:checked) { background: var(--ink); color: #fff; }
+  label:has(:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gap); padding-bottom: clamp(2rem, 4vw, 4rem); }
+  section h2 { position: sticky; top: 1.25rem; align-self: start; }
+  .contributions { background: var(--mist); }
+  .contributions h2 { grid-column: 1 / span 3; font-size: clamp(2rem, 1.5rem + 1.8vw, 3.1rem); }
+  .contributions .prose { grid-column: 4 / -1; }
+  @media (max-width: 56rem) { section { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } section h2 { position: static; } .contributions :is(h2, .prose) { grid-column: 1 / -1; } }
+</style>

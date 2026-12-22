@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NewsGrid from '../components/NewsGrid.astro';
+import Papers from '../components/Papers.astro';
+import Projects from '../components/Projects.astro';
+import Views from '../components/Views.astro';
+import Spots from '../components/Spots.astro';
+import { allNews } from '../news';
+import talk from '../assets/media/2022-04-matthieu-e1650959960118-257x300.jpg';
+
+const { data: home } = (await getEntry('home', 'home'))!;
+const latest = (await allNews()).slice(0, 3);
+const highlights = (await getCollection('publications', (p) => p.data.highlight)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base>
+  <h1 class="sr">Rare Cancers Genomics, Computational Cancer Genomics</h1>
+  <Spots />
+
+  <section class="wrap space columns aim">
+    <h2>Aim and Research Approach</h2>
+    <p class="lede">{home.aim}</p>
+    <p class="intro">{home.approachIntro}</p>
+    <ul>{home.approaches.map((a) => <li><p set:html={a.text} /><p class="ui" set:html={a.lead} /></li>)}</ul>
+  </section>
+
+  <section>
+    <div class="wrap head"><h2>Projects</h2><a class="more" href="/projects/">All projects</a></div>
+    <Projects home />
+  </section>
+
+  <section class="wrap space columns papers">
+    <h2>Latest Highlights</h2>
+    <div><Papers papers={highlights} /><a class="more" href="/publications/">All publications</a></div>
+  </section>
+
+  <section class="tech wrap space columns">
+    <h2>Techniques and analytical tools</h2>
+    <div><ul>{home.techniques.map((t) => <li>{t}</li>)}</ul><a class="more" href="/team-collaborators/">Meet the multidisciplinary team</a></div>
+    <div class="shots"><Views /></div>
+  </section>
+
+  <section class="wrap space columns open">
+    <Image src={talk} alt="Matthieu Foll giving a talk" width={514} />
+    <div><h2>Open Science Effort</h2><p>{home.openScience}</p><a class="more" href="/datasets/">Read more about our datasets</a></div>
+  </section>
+
+  <section class="wrap space news">
+    <div class="head"><h2>Latest News</h2><a class="more" href="/news/">All news</a></div>
+    <NewsGrid posts={latest} />
+  </section>
+
+  <section class="wrap space">
+    <div class="head"><h2>Videos</h2></div>
+    <ul class="videos">{home.videos.map((v) => <li><a href={v.url}><Image src={v.image} alt="" width={560} /><span>{v.title}</span></a></li>)}</ul>
+  </section>
+</Base>
+<style>
+  .aim h2 { grid-column: 1 / span 4; }
+  .lede { grid-column: 5 / -1; font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem); line-height: 1.45; text-wrap: pretty; }
+  .intro { grid-column: 5 / -1; max-width: 44rem; }
+  .aim ul { grid-column: 1 / -1; list-style: none; columns: 2; column-gap: clamp(2rem, 4vw, 4rem); margin-top: 1rem; }
+  .aim li { padding-block: 1.1rem; border-top: 1px solid var(--rule); break-inside: avoid; }
+  .aim li p:first-child { line-height: 1.5; text-wrap: pretty; }
+  .aim li .ui { color: var(--soft); margin-top: 0.4rem; }
+  .papers h2 { grid-column: 1 / span 4; }
+  .papers div { grid-column: 5 / -1; }
+  .tech { background: var(--ink); color: #fff; }
+  .tech h2 { grid-column: 1 / span 4; }
+  .tech div { grid-column: 5 / -1; }
+  .tech .shots { grid-column: 1 / -1; margin-top: 1.25rem; }
+  .tech div > ul { list-style: none; font: 400 clamp(1.35rem, 1.1rem + 1vw, 2rem)/1.35 var(--sans); letter-spacing: -0.01em; }
+  .tech div > ul > li { display: inline; }
+  .tech div > ul > li:not(:last-child)::after { content: ', '; }
+  .open > img { grid-column: 1 / span 3; width: 100%; }
+  .open > div { grid-column: 5 / -1; align-self: center; }
+  .open p { margin-top: 1rem; }
+  .videos { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem var(--gap); }
+  .videos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .videos a { font: 500 1rem/1.3 var(--sans); text-decoration: none; display: grid; gap: 0.6rem; }
+  .videos a:hover span { text-decoration: underline; }
+  @media (max-width: 56rem) {
+    .aim h2, .aim ul, .lede, .intro, .papers h2, .papers div, .tech h2, .tech div, .open > div { grid-column: 1 / -1; }
+    .open > img { grid-column: 1 / span 6; }
+    .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .aim ul { columns: 1; }
+  }
+</style>

@@ -1,0 +1,270 @@
+- id: lynnette-fernandez-cuesta
+  name: Lynnette Fernandez-Cuesta
+  order: 1
+  group: team
+  role: Team leader – Biology/Biochemistry
+  links:
+  - label: ORCID
+    url: https://orcid.org/0000-0002-0724-6703
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=TXHX8eIAAAAJ&hl
+  photo: ../assets/media/2023-01-img-5648-cropped-v2.jpg
+- id: matthieu-foll
+  name: Matthieu Foll
+  order: 2
+  group: team
+  role: Team leader – Computational Biology
+  links:
+  - label: ORCID
+    url: https://orcid.org/0000-0001-9006-8436
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=vzZPQj8AAAAJ&hl
+  photo: ../assets/media/2019-09-matthieu-foll.jpg
+- id: nicolas-alcala
+  name: Nicolas Alcala
+  order: 3
+  group: team
+  role: Team leader – Statistics
+  links:
+  - label: ORCID
+    url: https://orcid.org/0000-0002-5961-5064
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=fsQE5zkAAAAJ&hl
+  photo: ../assets/media/2019-09-nicolas-alcala.jpg
+- id: alexandra-sexton-oates
+  name: Alexandra Sexton-Oates
+  order: 4
+  group: team
+  role: Scientist – Biology/Biochemistry
+  links:
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=xH4uL5sAAAAJ&hl
+  photo: ../assets/media/2023-04-microsoftteams-image-e1680527007821.jpg
+- id: catherine-voegele
+  name: Catherine Voegele
+  order: 5
+  group: team
+  role: Data analyst – Bioinformatics
+  links:
+  - label: ORCID
+    url: https://orcid.org/0000-0002-9592-8869
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/catherine-voegele-phd-45b7412a/
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=I1kSTRUAAAAJ&hl
+  photo: ../assets/media/2025-06-voegele-catherine.jpg
+- id: lisa-bonheme
+  name: Lisa Bonheme
+  order: 6
+  group: team
+  role: Postdoc – Machine learning/AI
+  links:
+  - label: ORCID
+    url: https://orcid.org/0000-0002-9166-3971
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=qVgLP9EAAAAJ
+  photo: ../assets/media/2024-03-lisa-photo.jpg
+- id: tiffany-delhomme
+  name: Tiffany Delhomme
+  order: 7
+  group: team
+  role: Consultant – Bioinformatics
+  links:
+  - label: ORCID
+    url: https://orcid.org/0000-0003-0265-4246
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/tiffany-delhomme-8698a6160/
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?hl=fr&user=pvDz1fEAAAAJ&view_op=list_works&sortby=pubdate
+  photo: ../assets/media/2026-02-tiffany.png
+- id: gabrielle-drevet
+  name: Gabrielle Drevet
+  order: 8
+  group: team
+  role: PhD student – Surgery
+  photo: ../assets/media/2020-06-gabrielle-drevet.jpg
+- id: laurane-mangé
+  name: Laurane Mangé
+  order: 9
+  group: team
+  role: PhD student – Computational Biology
+  links:
+  - label: ORCID
+    url: https://orcid.org/0009-0007-8560-1364
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=N0ul-roAAAAJ
+  photo: ../assets/media/2023-06-laurane.jpg
+- id: lipika-kalson
+  name: Lipika Kalson
+  order: 10
+  group: team
+  role: PhD student – Computational Biology
+  photo: ../assets/media/2025-09-lipika-photo.jpg
+- id: yuliya-lim
+  name: Yuliya Lim
+  order: 11
+  group: team
+  role: PhD student – Computational Biology
+  photo: ../assets/media/2026-09-photo-lim.jpg
+- id: talya-dayton
+  name: Talya Dayton
+  order: 12
+  group: collaborator
+  role: Organoids – EMBL Barcelona, SP
+  photo: ../assets/media/2019-08-tayla-dayton-1.jpg
+- id: françoise-galateau-salle
+  name: Françoise Galateau-Salle
+  order: 13
+  group: collaborator
+  role: Pathology – Centre Léon Bérard, FR
+  photo: ../assets/media/2019-10-img-0196.jpg
+- id: thomas-walter
+  name: Thomas Walter
+  order: 14
+  group: collaborator
+  role: Oncology – Hospices Civils de Lyon, FR
+  photo: ../assets/media/2019-10-img-0201.jpg
+- id: jean-yves-blay
+  name: Jean-Yves Blay
+  order: 15
+  group: collaborator
+  role: Oncology – Centre Léon Bérard, FR
+  photo: ../assets/media/2022-05-jean-yves-blay.jpg
+- id: jules-derks
+  name: Jules Derks
+  order: 16
+  group: collaborator
+  role: Oncology – Maastricht University, NE
+  photo: ../assets/media/2022-05-jules-derks.jpg
+- id: jean-michel-maury
+  name: Jean-Michel Maury
+  order: 17
+  group: collaborator
+  role: Surgery – Hospices Civils de Lyon, FR
+  photo: ../assets/media/2019-08-jean-michel-maury-1.jpg
+- id: severine-tabone-eglinger
+  name: Severine Tabone-Eglinger
+  order: 18
+  group: collaborator
+  role: Biobank – Centre Léon Bérard, FR
+  photo: ../assets/media/2019-10-img-0207.jpg
+- id: justo-castaño
+  name: Justo Castaño
+  order: 19
+  group: collaborator
+  role: Biology/Biochemistry – IMIBIC, FR
+  photo: ../assets/media/2020-01-justo-e1580308463601.png
+- id: mauro-cives
+  name: Mauro Cives
+  order: 20
+  group: collaborator
+  role: Tumor immunology – University of Bari « Aldo Moro », IT
+  photo: ../assets/media/2023-07-mauro-cives-ok.jpg
+- id: nuria-lopez-bigas
+  name: Nuria Lopez-Bigas
+  order: 21
+  group: collaborator
+  role: Driver genes – IRB Barcelona, SP
+  photo: ../assets/media/2022-05-nuria-lopez.jpg
+- id: ernst-jan-speel
+  name: Ernst-Jan Speel
+  order: 22
+  group: collaborator
+  role: Biology/Biochemistry – Maastricht University, NE
+  photo: ../assets/media/2022-05-ernst-speel.jpg
+- id: ludmil-alexandrov
+  name: Ludmil Alexandrov
+  order: 23
+  group: collaborator
+  role: Mutational signatures – UC San Diego, USA
+  photo: ../assets/media/2022-05-ludmil-alexandrov.jpg
+- id: alex-di-genova
+  name: Alex Di Genova
+  order: 24
+  group: collaborator
+  role: Long-reads sequencing – O’Higgins University, Chile
+  photo: ../assets/media/2020-01-unknown-e1580307971972.jpg
+- id: noah-rosenberg
+  name: Noah Rosenberg
+  order: 25
+  group: collaborator
+  role: Cancer Evolution – Stanford University, USA
+  photo: ../assets/media/2022-05-noah-rosenberg.jpg
+- id: jaehee-kim
+  name: Jaehee Kim
+  order: 26
+  group: collaborator
+  role: Cancer Evolution – Cornell University, USA
+  photo: ../assets/media/2022-05-jaehee-kim.jpg
+- id: luka-brcic
+  name: Luka Brcic
+  order: 27
+  group: collaborator
+  role: Pathology – Med Uni Graz, AUS
+  photo: ../assets/media/2023-07-luka-brcic.png
+- id: julien-mazieres
+  name: Julien Mazieres
+  order: 28
+  group: collaborator
+  role: Oncology – Centre Hospitalier Universitaire de Toulouse, FR
+  photo: ../assets/media/2023-10-photo-mazieres.png
+- id: aurel-perren
+  name: Aurel Perren
+  order: 29
+  group: collaborator
+  role: Institute of Tissue Medicine and Pathology, University of Bern, CH
+  photo: ../assets/media/2024-03-portrait-krebsliga.jpg
+- id: ilaria-marinoni
+  name: Ilaria Marinoni
+  order: 30
+  group: collaborator
+  role: Institute of Tissue Medicine and Pathology, University of Bern, CH
+  photo: ../assets/media/2024-03-ilaria-marinoni-copy.jpg
+- id: rocio-garcia-carbonero
+  name: Rocio Garcia-Carbonero
+  order: 31
+  group: collaborator
+  role: Oncology – Hospital Universitario 12 de Octubre, Madrid, SP
+  photo: ../assets/media/2024-03-photo-rgc-copy.jpg
+- id: michaël-duruisseaux
+  name: Michaël Duruisseaux
+  order: 32
+  group: collaborator
+  role: Oncology – Hospices Civils de Lyon, FR
+  photo: ../assets/media/2024-10-photo.jpg
+- id: sébastien-couraud
+  name: Sébastien Couraud
+  order: 33
+  group: collaborator
+  role: Oncology – Hospices Civils de Lyon, FR
+  photo: ../assets/media/2026-09-couraud.jpg
+- id: mauro-giulio-papotti
+  name: Mauro Giulio Papotti
+  order: 34
+  group: collaborator
+  role: Pathology, University of Turin, IT
+  photo: ../assets/media/2026-09-mauro-e1790000251631.jpg
+- id: giuseppe-pelosi
+  name: Giuseppe Pelosi
+  order: 35
+  group: collaborator
+  role: Oncology and Hemato-Oncology, University of Milan, IT
+  photo: ../assets/media/2026-09-pelosi.jpg
+- id: marek-grzes
+  name: Marek Grzes
+  order: 36
+  group: collaborator
+  role: Artificial Intelligence, University of Kent, UK
+  photo: ../assets/media/2026-09-collab.jpg
+- id: vera-pancaldi
+  name: Vera Pancaldi
+  order: 37
+  group: collaborator
+- id: atsuko-kasajima
+  name: Atsuko Kasajima
+  order: 38
+  group: collaborator
+- id: cyril-degletagne
+  name: Cyril Degletagne
+  order: 39
+  group: collaborator

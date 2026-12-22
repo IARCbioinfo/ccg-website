@@ -1,0 +1,111 @@
+---
+// First screen: the H&E section of a tumour with its spots, which lift off the tissue into clusters, then into a network.
+// Loops by itself until someone picks a view or pauses it; people who ask for less motion get the clusters, without movement.
+import { Image } from 'astro:assets';
+import tissue from '../assets/art/tumour-tissue.webp';
+const views = ['Section', 'Clusters', 'Ecosystem'];
+---
+<section class="wrap spots">
+  <div class="say">
+    <p>Multidisciplinary and <span>multi-omics</span> molecular characterisation of rare and aggressive cancers</p>
+    <div class="steps" role="group" aria-label="Arrange the spots">{views.map((v, i) => <button aria-pressed={i === 0 ? 'true' : 'false'}>{v}</button>)}<button class="play" aria-label="Pause the animation"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /></svg></button></div>
+  </div>
+  <div class="stage" role="img" aria-label="Stained section of a tumour, and its spots coloured by tissue type, grouped into clusters, then into a network of the tissue types that touch each other">
+    <Image src={tissue} alt="" width={tissue.width} loading="eager" />
+    <canvas></canvas>
+  </div>
+</section>
+<script>
+  import data from '../assets/art/tumour-spots.json';
+  const root = document.querySelector<HTMLElement>('.spots');
+  if (root) {
+    const canvas = root.querySelector('canvas')!, tissue = root.querySelector('img')!, play = root.querySelector<HTMLElement>('.play')!, buttons = [...root.querySelectorAll('button:not(.play)')], ctx = canvas.getContext('2d')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // The stage is 1000 units high. On wide stages the section starts in the middle and moves to the left, and clusters and network
+    // form on its right; on phones they take its place. A spot is [x, y, 1] on the section, and [x, y, 0] from the centre of the other views.
+    const H = 1000, SECTION = 851, n = data.spots.length;
+    let W = 1950, narrow = false;
+    const place = data.spots.map(([x, y]) => [x * (H / 1740), y * (H / 1740), 1]);
+    const clusters = data.spots.map(([, , , u, v]) => [u, H / 2 + v, 0]);
+    const types = data.colours.map((_, c) => data.spots.flatMap((s, i) => (s[2] === c ? [i] : [])));
+    // Ecosystem: the spots of a type gather in one disc on the ring; the links between types are drawn once they arrive.
+    const network: number[][] = Array(n);
+    types.forEach((t, c) => {
+      const far = (i: number) => { const [, , , u, v] = data.spots[i]; return Math.hypot(u - mid[0], v - mid[1]); }, mid = [3, 4].map((d) => t.reduce((sum, i) => sum + data.spots[i][d], 0) / t.length);
+      [...t].sort((a, b) => far(a) - far(b)).forEach((i, k) => { const r = 6.3 * Math.sqrt(k + 0.5), a = k * 2.39996; network[i] = [data.nodes[c][0] + Math.cos(a) * r, H / 2 + data.nodes[c][1] + Math.sin(a) * r, 0]; });
+    });
+    const layouts = [place, clusters, network], time = 1800, hold = [2400, 2600, 4200];
+    // Spots on the section and in the clusters stay at least 2.5 px wide on small screens.
+    const dot = (v: number) => (v === 2 ? 4.9 : Math.max(v ? 5.1 : 5.65, (1.25 * W) / canvas.clientWidth));
+    let current = 0, from = place, to = place, size = [dot(0), dot(0)], onSection = [1, 1], linked = [0, 0], start = -time, frame = 0;
+    let playing = !still, visible = false, timer = 0, frozen = 0, said = 0; // frozen: the moment of a pause, 0 when running
+    const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+    const progress = (now: number) => (still ? 1 : Math.min(1, (now - start) / time));
+    // Spots on the right of the section leave first.
+    const at = (i: number, t: number) => { const k = ease(Math.min(1, Math.max(0, t * 1.6 - (1 - place[i][0] / SECTION) * 0.6))); return from[i].map((v, d) => v + (to[i][d] - v) * k); };
+    const mix = ([a, b]: number[], t: number) => a + (b - a) * ease(t);
+    function draw() {
+      const t = progress(frozen || performance.now()), k = canvas.width / W, r = mix(size, t) * k, stay = mix(onSection, t);
+      const middle = (W - SECTION) / 2, left = narrow ? middle : middle * stay, CX = narrow ? W / 2 : 1430, CY = H / 2;
+      if (said !== current && (!playing || t > 0.6)) { said = current; buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === said))); }
+      tissue.style.opacity = String(narrow ? stay : 1);
+      tissue.style.translate = `${(left / SECTION) * 100}% 0`;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Links grow once the discs have formed, stop at their edge, and fade when the spots leave.
+      const grown = linked[1] ? Math.max(linked[0], (t - 0.6) / 0.4) : linked[0], shown = linked[1] ? 1 : Math.max(0, 1 - t * 5);
+      if (grown > 0 && shown) {
+        ctx.globalAlpha = shown;
+        for (const [a, b, z] of data.links) {
+          const [ax, ay] = data.nodes[a], [bx, by] = data.nodes[b], length = Math.hypot(ax - bx, ay - by) * 1.2 * k;
+          ctx.strokeStyle = data.colours[z > 0 ? 8 : 7]; ctx.lineWidth = (1.5 + Math.abs(z)) * k; ctx.setLineDash([length * grown, length]);
+          ctx.beginPath(); ctx.moveTo((CX + ax) * k, (CY + ay) * k); ctx.quadraticCurveTo((CX + (ax + bx) * 0.35) * k, (CY + (ay + by) * 0.35) * k, (CX + bx) * k, (CY + by) * k); ctx.stroke();
+        }
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath();
+        types.forEach((list, c) => { const [x, y] = data.nodes[c], edge = (6.3 * Math.sqrt(list.length) + 10) * k; ctx.moveTo((CX + x) * k + edge, (CY + y) * k); ctx.arc((CX + x) * k, (CY + y) * k, edge, 0, 7); });
+        ctx.fill(); ctx.globalCompositeOperation = 'source-over';
+      }
+      types.forEach((list, c) => {
+        ctx.fillStyle = data.colours[c]; ctx.beginPath();
+        for (const i of list) { const [x, y, on] = at(i, t), px = (x + on * left + (1 - on) * CX) * k; ctx.moveTo(px + r, y * k); ctx.arc(px, y * k, r, 0, 7); }
+        ctx.fill();
+      });
+      if (t < 1 && !frozen) frame = requestAnimationFrame(draw);
+    }
+    const redraw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+    const next = (wait: number) => { clearTimeout(timer); if (playing && visible) timer = window.setTimeout(() => show((current + 1) % layouts.length), wait); };
+    const thaw = () => { if (frozen) start += performance.now() - frozen; frozen = 0; };
+    const show = (v: number) => {
+      thaw();
+      const now = performance.now(), t = progress(now);
+      from = place.map((_, i) => at(i, t)); size = [mix(size, t), dot(v)]; onSection = [mix(onSection, t), v ? 0 : 1]; linked = [current === 2 ? Math.max(linked[0], (t - 0.6) / 0.4, 0) : 0, v === 2 ? 1 : 0]; to = layouts[v]; start = now; current = v;
+      redraw(); next(time + hold[v]);
+    };
+    const loop = (on: boolean) => { playing = on; play.ariaLabel = on ? 'Pause the animation' : 'Play the animation'; play.querySelector('path')!.setAttribute('d', on ? 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z' : 'M3 1.5v13l11-6.5z'); };
+    buttons.forEach((b, i) => b.addEventListener('click', () => { loop(false); show(i); }));
+    play.addEventListener('click', () => {
+      loop(!playing);
+      if (!playing) { frozen = performance.now(); clearTimeout(timer); return; }
+      thaw(); redraw();
+      const rest = start + time - performance.now(); next(rest > 0 ? rest + hold[current] : 0);
+    });
+    if (still) { play.hidden = true; show(1); }
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; next(hold[current]); }).observe(canvas);
+    new ResizeObserver(() => { W = (H * canvas.clientWidth) / canvas.clientHeight; narrow = W < 1500; const w = canvas.clientWidth * Math.min(2, devicePixelRatio); canvas.width = w; canvas.height = (w * H) / W; size = [dot(current), dot(current)]; redraw(); }).observe(canvas);
+  }
+</script>
+<style>
+  .spots { background: var(--night); color: #fff; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); align-items: center; padding-block: 1.75rem; }
+  .say p { font-size: clamp(1.5rem, 1rem + 1.75vw, 2.35rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance; }
+  span { white-space: nowrap; }
+  .steps { display: flex; flex-wrap: wrap; margin-top: 2rem; }
+  button { font: 500 1rem/1.2 var(--sans); color: inherit; background: none; border: 0; border-bottom: 3px solid #fff4; padding: 0.7rem clamp(0.5rem, 3vw, 1rem) 0.6rem; cursor: pointer; }
+  button:hover { border-color: #fff; }
+  button[aria-pressed='true'] { border-color: var(--yellow); color: var(--yellow); }
+  .play { border-color: transparent; min-width: 2.75rem; }
+  .play :global(svg) { display: block; fill: currentColor; }
+  .stage { position: relative; aspect-ratio: 1950 / 1000; }
+  .stage > :global(img) { position: absolute; left: 0; top: 0; height: 100%; width: auto; aspect-ratio: 1480 / 1740; max-width: none; translate: 64.6% 0; filter: brightness(1.12); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (max-width: 56rem) { .spots { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .steps { margin-top: 1.25rem; } }
+  @media (max-width: 30rem) { .stage { aspect-ratio: 4 / 3; } .stage > :global(img) { translate: 28.3% 0; } }
+</style>

@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { allNews, newsPath, showDate } from '../news';
+export async function getStaticPaths() {
+  return (await allNews()).map((post) => ({ params: { path: newsPath(post).slice(1, -1) }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title}>
+  <article class="wrap">
+    <h1>{post.data.title}</h1>
+    <div class="ui"><time datetime={post.data.date.toISOString().slice(0, 10)}>{showDate(post.data.date)}</time><a class="more" href="/news/">All news</a></div>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+<style>
+  article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(2rem, 4vw, 4rem) var(--gap); padding-block: clamp(2rem, 4vw, 3.75rem) var(--space); }
+  h1 { grid-column: 1 / -1; max-width: 26em; overflow-wrap: anywhere; }
+  .ui { display: grid; align-content: start; justify-items: start; gap: 0.5rem; }
+  .more { margin: 0; }
+  @media (max-width: 56rem) { article { grid-template-columns: minmax(0, 1fr); } }
+</style>

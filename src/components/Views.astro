@@ -1,0 +1,27 @@
+---
+// Four kinds of data the team works with; the captions are techniques from the list above them.
+import { Image } from 'astro:assets';
+import tissue from '../assets/art/histology-strip.jpg';
+import visium from '../assets/art/visium.svg?url';
+import tumours from '../assets/art/tumormap.svg?url';
+import circos from '../assets/art/circos-disc.png';
+---
+<ul>
+  <li class="tissue"><div><Image src={tissue} alt="" widths={[700, 1400]} sizes="60rem" /></div>Digital pathology</li>
+  <li class="visium"><div><img src={visium} alt="" loading="lazy" /></div>Spatial transcriptomics</li>
+  <li class="map"><div><img src={tumours} alt="" loading="lazy" /></div>Integrative analyses</li>
+  <li class="circos"><div><Image src={circos} alt="" width={828} /></div>Whole-genome sequencing</li>
+</ul>
+<style>
+  ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+  li { font: 500 1rem/1.3 var(--sans); }
+  div { aspect-ratio: 1; margin-bottom: 0.7rem; overflow: hidden; display: grid; place-items: center; }
+  li :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .visium div { background: #fff; }
+  .visium img { object-position: 100% 50%; }
+  .map div { background: var(--mist); }
+  .map img { object-fit: contain; padding: 5%; }
+  .circos div { background: var(--night); }
+  .circos :global(img) { scale: 0.96; border-radius: 50%; }
+  @media (max-width: 40rem) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

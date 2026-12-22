@@ -1,0 +1,19 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const entry = (await getEntry('pages', Astro.props.id))!;
+const { Content, headings } = await render(entry);
+const depth = headings.filter((h) => h.depth === 2).length > 1 ? 2 : 3;
+const sections = headings.filter((h) => h.depth <= depth);
+---
+<Base title={entry.data.title}>
+  <h1 class="wrap page">{entry.data.title}</h1>
+  <div class="wrap split">
+    <nav aria-label="On this page" class="side">{sections.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
+    <div class="prose links"><Content /></div>
+  </div>
+</Base>
+<style>
+  .links > :global(ul) { max-width: none; columns: 3 15rem; column-gap: var(--gap); }
+  .links > :global(ul > li) { break-inside: avoid; }
+</style>

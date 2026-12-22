@@ -1,0 +1,12 @@
+---
+// One of the two logos, cropped to its drawing. `light` is for dark backgrounds.
+import { Image } from 'astro:assets';
+import rcg from '../assets/logo/rcg.png';
+import rcgLight from '../assets/logo/rcg-light.png';
+import ccg from '../assets/logo/ccg.png';
+import ccgLight from '../assets/logo/ccg-light.png';
+interface Props { name: 'rcg' | 'ccg'; light?: boolean; width: number; class?: string; alt?: string }
+const { name, light, width, alt = '', class: cls } = Astro.props;
+const src = name === 'rcg' ? (light ? rcgLight : rcg) : light ? ccgLight : ccg;
+---
+<Image src={src} alt={alt} width={Math.min(width * 2, src.width)} class:list={['logo', name, cls]} loading="eager" />

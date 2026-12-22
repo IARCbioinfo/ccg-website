@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { people: CollectionEntry<'people'>[]; small?: boolean }
+const { people, small } = Astro.props;
+const initials = (name: string) => name.split(/[\s-]+/).map((w) => w[0]).join('').slice(0, 2);
+---
+<ul class:list={{ small }}>
+  {people.map(({ data: p }) => (
+    <li>
+      {p.photo ? <Image src={p.photo} alt="" width={560} /> : <div class="none" aria-hidden="true">{initials(p.name)}</div>}
+      <h3>{p.name}</h3>
+      {p.role && <p>{p.role.split('/').map((part, i) => <>{i > 0 && <>/<wbr /></>}{part}</>)}</p>}
+      {p.links.length > 0 && <p class="links">{p.links.map((l) => <a href={l.url} aria-label={`${l.label}: ${p.name}`}>{l.label}</a>)}</p>}
+    </li>
+  ))}
+</ul>
+<style>
+  ul { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(2rem, 3.5vw, 3.25rem) var(--gap); }
+  .small { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  img, .none { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; background: var(--mist); }
+  .none { display: grid; place-items: center; background: var(--lilac); font: 500 clamp(2.5rem, 5vw, 4.5rem)/1 var(--sans); }
+  h3 { font-size: 1.3rem; line-height: 1.1; margin-top: 0.85rem; text-wrap: pretty; }
+  .small h3 { font-size: 1.125rem; }
+  p { font: 1rem/1.35 var(--sans); color: var(--soft); margin-top: 0.35rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; }
+  @media (max-width: 68rem) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } .small { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .small { grid-template-columns: repeat(3, minmax(0, 1fr)); } .small h3 { font-size: 1rem; } }
+</style>
