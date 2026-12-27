@@ -1,6 +1,6 @@
 # CCG website
 
-Static Astro site for the Computational Cancer Genomics team and the Rare Cancers Genomics initiative (IARC-WHO). It will replace the WordPress site at rarecancersgenomics.com. Agents make changes; people judge the result in a preview.
+Static Astro site for the Computational Cancer Genomics team and the Rare Cancers Genomics initiative (IARC-WHO). It will replace the WordPress site at rarecancersgenomics.com. Its main address will be computationalcancergenomics.com; rarecancersgenomics.com will forward to it. Agents make changes; people judge the result in a preview.
 
 ## Second Brain Memory
 
@@ -38,7 +38,20 @@ Images go in `src/assets/media/`, at most 2000 px, without metadata. Astro creat
 - No analytics, external fonts, third-party scripts, CMS or new dependency without explicit approval.
 - Keep published addresses working; add moved ones to `redirects` in `astro.config.mjs`.
 - Before showing a change: build, then check the page at desktop and phone widths.
-- Do not push, publish or deploy without explicit approval.
+- Every push to `main` publishes. Do not push, publish or deploy without explicit approval.
+
+## Publishing
+
+`.github/workflows/publish.yml` builds the site and publishes it with GitHub Pages after each push to `main`. A failed build leaves the published version unchanged. To undo a change, revert its commit and push.
+
+During the team's review the site is at https://iarcbioinfo.github.io/ccg-website/, hidden from search engines. `scripts/review-version.sh` adapts the links to that subfolder.
+
+At launch:
+
+1. Remove `scripts/review-version.sh` and its step in the workflow.
+2. Verify computationalcancergenomics.com for the GitHub organisation, set it as the custom domain of the repository, then point the domain and its `www` to GitHub Pages at OVH. Do not change the mail (MX) records.
+3. Make rarecancersgenomics.com forward every address, `/lungnenomics/` included, to the same address on the main domain. Papers cite it in `http://` and `https://` form. OVH's simple domain redirection does not accept `https://`, so use a permanent redirect in a `.htaccess` file on the OVH hosting, in a new folder beside WordPress.
+4. Test the addresses in `redirects`, both domains, `www`, `http://` and addresses without a final `/`.
 
 ## Design
 
@@ -48,8 +61,8 @@ The colours come from the team's own pictures: mint, lilac and violet from the t
 - Rubik, a sans-serif close to the lettering of the CCG logo, is the only font. No serif. Nothing smaller than 16 px, reading text at most 44rem wide (40rem in long articles), page content at most 82rem.
 - Mint pages, flat colour bands, square corners, no white pages. Pictures are the team's own tissue, figures and photos, never stock or generated images.
 - Every page, the home page included, has the same header: both logos top left, menu right. They keep equal prominence there and in the footer. No logos in the first screen.
-- The first screen is `src/components/Spots.astro`: the H&E section with its spots, which lift off the tissue into clusters, then into an ecosystem network (one disc per tissue type; orange links for types that touch more often than expected, blue for less). The three views loop by themselves. Keep the pause button, the stop when someone picks a view, and no movement for people who ask for less motion. It is the only animation. The colours are tissue types (confirmed by Matthieu Foll, 2026-12-22). No explanatory text under the buttons (his choice).
-- The first screen's sentence ("... of rare and aggressive cancers") merges the two taglines of the old site. Matthieu Foll approved it on 2026-12-22; keep it.
+- The first screen is `src/components/Spots.astro`: the H&E section with its spots, which lift off the tissue into clusters, then into an ecosystem network (one disc per tissue type; orange links for types that touch more often than expected, blue for less). The three views loop by themselves. Keep the pause button, the stop when someone picks a view, and no movement for people who ask for less motion. It is the only animation. The colours are tissue types. No explanatory text under the buttons.
+- The first screen's sentence ("... of rare and aggressive cancers") merges the two taglines of the old site. Keep it.
 - `scripts/spots-umap.py` recomputes the cluster positions and `scripts/spots-network.py` the network, both stored in `tumour-spots.json` (run them only if the spots or the tissue picture change). The network follows the principle of the cell interaction networks of the Evolution of Cancer Ecosystems project, but shows contacts on this one picture, not cell signalling. Do not put the team's unpublished networks on the site without their agreement.
 - `src/assets/art/` holds pictures redrawn or cut from the team's material: `circos-disc.png` from the old home page; `tumour-*` from the Image-based AI figure (the spots are its tile map resampled, not Visium data); `visium.svg` and `evolution-*` from the Evolution figures; `tumormap.svg` and `lungnenomics` from the lung TumorMap; `mesomics.svg` from the project logo; `histology-strip` and `image-based-ai` from the tissue mosaic.
 - The TumorMap and tumour artwork are illustrations. Do not caption them as results.
